@@ -1,7 +1,7 @@
 
 const controller = require("../controllers/cartcontroller")
 const express = require("express")
-const email = require("../middlewares/emailMiddleware")
+const email = require("../middlewares/emailmiddleware")
 
 const router = express.Router()
 
