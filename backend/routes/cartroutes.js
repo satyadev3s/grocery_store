@@ -1,5 +1,5 @@
 
-const controller = require("../controllers/cartController")
+const controller = require("../controllers/cartcontroller")
 const express = require("express")
 const email = require("../middlewares/emailMiddleware")
 
