@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon server.js",
-    "seed:products": "node scripts/seedProducts.js"
-  },
+ "scripts": {
+  "test": "echo \"Error: no test specified\" && exit 1",
+  "start": "node local.js",
+  "dev": "nodemon local.js",
+  "seed:products": "node scripts/seedProducts.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",

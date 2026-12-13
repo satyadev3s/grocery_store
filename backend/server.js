@@ -17,7 +17,7 @@ app.use(cors())
 app.use(express.json())
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/itemsproducts", express.static(path.join(__dirname, "itemsproducts")));
-const PORT=3000
+
 dotenv.config()
 
 mongoose.connect(process.env.MONGO_URI).then(()=>{
@@ -36,6 +36,4 @@ app.use("/payments",paymentRoutes)
 app.use("/admin/orders",orderAdminRoutes)
 app.get("/products/search",searchController.searchProducts)
 
-app.listen(PORT,()=>{
-   console.log(`Server is running on port ${PORT}`) 
-});
+module.exports = app;
