@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
- "scripts": {
-  "test": "echo \"Error: no test specified\" && exit 1",
-  "start": "node local.js",
-  "dev": "nodemon local.js",
-  "seed:products": "node scripts/seedProducts.js"
-},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node local.js",
+    "dev": "nodemon local.js",
+    "seed:products": "node scripts/seedProducts.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -23,6 +23,7 @@
     "multer": "^2.5.0",
     "mutter": "^1.0.1",
     "nodemailer": "^10.6.6",
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "razorpay": "^2.9.8"
   }
 }
