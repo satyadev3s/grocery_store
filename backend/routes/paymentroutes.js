@@ -1,6 +1,6 @@
 const express = require("express");
 const paymentController = require("../controllers/paymentcontroller");
-const { emailMiddleware } = require("../middlewares/emailMiddleware");
+const { emailMiddleware } = require("../middlewares/emailmiddleware");
 
 const router = express.Router();
 router.post("/razorpay/create", emailMiddleware, paymentController.createRazorpayOrder);
