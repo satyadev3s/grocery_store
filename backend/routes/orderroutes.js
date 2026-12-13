@@ -1,5 +1,5 @@
 const express = require("express");
-const { emailMiddleware } = require("../middlewares/emailMiddleware");
+const { emailMiddleware } = require("../middlewares/emailmiddleware");
 const orderController = require("../controllers/ordercontroller");
 
 const router = express.Router();
