@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { API_URLS } from "../src/apis.js";
+import { API_URLS, resolveImageUrl } from "../src/apis.js";
 import { appStore, authConfig, useAppStore } from "../src/store/appStore.js";
 
 const formatPrice = (price) =>
@@ -11,6 +11,8 @@ const formatPrice = (price) =>
     maximumFractionDigits: 2,
   }).format(price || 0);
 
+const PRODUCTS_CACHE_KEY = "gb_products_cache_v1";
+
 function AllProducts() {
   const [products, setProducts] = useState([]);
   const [error, setError] = useState("");
@@ -18,27 +20,54 @@ function AllProducts() {
   const [cartMessage, setCartMessage] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [addingId, setAddingId] = useState(null);
+  const [reloadTick, setReloadTick] = useState(0);
   const token = useAppStore((state) => state.token);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const search = searchParams.get("search")?.trim() || "";
+  const initialCategory = searchParams.get("category")?.trim() || "All";
 
   useEffect(() => {
     let isCurrent = true;
-    setLoading(true);
     setError("");
-    setSelectedCategory("All");
+    setSelectedCategory(initialCategory || "All");
+
+    let hasCached = false;
+    if (!search) {
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(PRODUCTS_CACHE_KEY) || "null");
+        if (Array.isArray(cached) && cached.length > 0) {
+          setProducts(cached);
+          setLoading(false);
+          hasCached = true;
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    if (!hasCached) setLoading(true);
+
     const url = search ? API_URLS.productSearch : API_URLS.products;
-    const request = axios.get(url, search ? { params: { search } } : undefined);
+    const request = axios.get(url, {
+      ...(search ? { params: { search } } : {}),
+      timeout: 15000,
+    });
 
     request
       .then((response) => {
-        if (isCurrent) {
-          setProducts(search ? response.data.search || [] : response.data.products || []);
+        if (!isCurrent) return;
+        const list = search ? response.data.search || [] : response.data.products || [];
+        setProducts(list);
+        if (!search) {
+          try {
+            sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify(list));
+          } catch {
+            // Ignore storage errors
+          }
         }
       })
       .catch((requestError) => {
-        if (isCurrent) {
+        if (isCurrent && !hasCached) {
           setError(requestError.response?.data?.message || "We could not load the store. Please try again.");
           setProducts([]);
         }
@@ -50,7 +79,7 @@ function AllProducts() {
     return () => {
       isCurrent = false;
     };
-  }, [search]);
+  }, [search, initialCategory, reloadTick]);
 
   const categories = useMemo(
     () => ["All", ...new Set(products.map((product) => product.category).filter(Boolean))],
@@ -83,7 +112,7 @@ function AllProducts() {
     <div className="marketPage">
       <section className="marketMasthead">
         <div className="marketMastheadCopy">
-          <p className="marketKicker"><span /> THE GROCERY BASKET MARKET</p>
+          <p className="marketKicker"><span /> THE GROCERY MARKET</p>
           <h1>{search ? "A good find starts here." : "Gather the good stuff."}</h1>
           <p>Everyday essentials for the meals, snacks, and little moments in between.</p>
         </div>
@@ -100,7 +129,6 @@ function AllProducts() {
             <p className="marketKicker">BROWSE THE SHELVES</p>
             <h2 id="market-browse-title">{search ? "Results for " + search : "Find your everyday favourites."}</h2>
           </div>
-          {!loading && !error && <span className="marketResultCount">{visibleProducts.length} items</span>}
         </div>
 
         {categories.length > 1 && !search && (
@@ -121,9 +149,26 @@ function AllProducts() {
 
         {cartMessage && <p className="marketNotice" role="status">{cartMessage}</p>}
         {error ? (
-          <div className="marketEmptyState" role="alert"><h3>The shelves are taking a moment.</h3><p>{error}</p></div>
+          <div className="marketEmptyState" role="alert">
+            <h3>The shelves are taking a moment.</h3>
+            <p>{error}</p>
+            <button type="button" className="marketRetryBtn" onClick={() => setReloadTick((n) => n + 1)}>
+              Try again
+            </button>
+          </div>
         ) : loading ? (
-          <div className="marketLoading" role="status"><span /> Finding good things...</div>
+          <div className="marketProductGrid" role="status" aria-label="Loading products">
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <div className="marketSkeletonCard" key={idx} aria-hidden="true">
+                <div className="marketSkeletonImg" />
+                <div className="marketSkeletonBody">
+                  <div className="marketSkeletonLine wide" />
+                  <div className="marketSkeletonLine" />
+                  <div className="marketSkeletonLine short" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : visibleProducts.length ? (
           <div className="marketProductGrid">
             {visibleProducts.map((product, index) => (
@@ -133,8 +178,8 @@ function AllProducts() {
                   to={"/single/" + product._id}
                   aria-label={"View " + product.name}
                 >
-                  {product.imageUrl
-                    ? <img src={product.imageUrl} alt={product.name} loading="lazy" />
+                  {resolveImageUrl(product)
+                    ? <img src={resolveImageUrl(product)} alt={product.name} loading="lazy" />
                     : <span className="marketImageFallback">Image coming soon</span>}
                   {product.category && <span className="marketImageCategory">{product.category}</span>}
                   <span className="marketImageIndex">{String(index + 1).padStart(2, "0")}</span>

@@ -20,9 +20,9 @@ function NavBar() {
   return (
     <header className="navSection">
       <div className="title">
-        <Link to="/" className="navBrand" aria-label="Grocery Basket home">
+        <Link to="/" className="navBrand" aria-label="Grocery home">
           <span className="navBrandMark" aria-hidden="true">G</span>
-          <span>Grocery Basket</span>
+          <span>Grocery</span>
         </Link>
       </div>
       <form className="search" onSubmit={handleSearch} role="search">

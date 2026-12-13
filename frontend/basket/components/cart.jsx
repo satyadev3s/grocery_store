@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
-import { API_URLS } from "../src/apis.js";
+import { API_URLS, resolveImageUrl } from "../src/apis.js";
 import { appStore, authConfig, useAppStore } from "../src/store/appStore.js";
 
 const formatPrice = (price) =>
@@ -78,7 +78,7 @@ function Cart() {
         amount: response.data.amount,
         currency: response.data.currency,
         order_id: response.data.razorpayOrderId,
-        name: "Grocery Basket",
+        name: "Grocery",
         description: "Your grocery basket",
         prefill: {
           name: response.data.customer?.name || deliveryAddress.name,
@@ -219,11 +219,13 @@ function Cart() {
       ) : (
         <div className="basketLayout">
           <div className="basketItems">
-            {cartItems.map((item) => (
+            {cartItems.map((item) => {
+              const imgSrc = resolveImageUrl(item.product);
+              return (
               <article className="basketItem" key={item.product?._id}>
                 <Link className="basketItemImage" to={item.product?._id ? "/single/" + item.product._id : "/shop"}>
-                  {item.product?.imageUrl
-                    ? <img src={item.product.imageUrl} alt={item.product.name || ""} />
+                  {imgSrc
+                    ? <img src={imgSrc} alt={item.product?.name || ""} />
                     : <span aria-hidden="true">G</span>}
                 </Link>
                 <div className="basketItemInfo">
@@ -258,7 +260,8 @@ function Cart() {
                   <strong>{formatPrice((item.product?.price || 0) * item.quantity)}</strong>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
           <aside className="basketSummary">
             <p className="marketKicker">CHECKOUT</p>

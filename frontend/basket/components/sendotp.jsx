@@ -47,7 +47,7 @@ function SendOtp() {
   return (
     <section className="authPage">
       <aside className="authStory">
-        <p className="authStoryKicker">GROCERY BASKET / ACCOUNT</p>
+        <p className="authStoryKicker">GROCERY / ACCOUNT</p>
         <span className="authStoryMark" aria-hidden="true">G</span>
         <h1>{isRegistering ? "Start with a basket of your own." : "Good to have you back."}</h1>
         <p>{isRegistering ? "Create your account once, then keep your everyday shop close." : "Sign in to pick up where your grocery list left off."}</p>
@@ -96,7 +96,7 @@ function SendOtp() {
           {isSending ? (isRegistering ? "Sending code..." : "Logging in...") : (isRegistering ? "Continue with email verification" : "Log in")}
         </button>
         <p className="authModeSwitch">
-          {isRegistering ? "Already have an account? " : "New to Grocery Basket? "}
+          {isRegistering ? "Already have an account? " : "New to Grocery? "}
           <Link to={isRegistering ? "/sendotp" : "/sendotp?mode=register"}>{isRegistering ? "Log in" : "Create an account"}</Link>
         </p>
       </form>

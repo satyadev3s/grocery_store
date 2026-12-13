@@ -36,10 +36,10 @@ function VerifyOtp() {
   return (
     <section className="authPage">
       <aside className="authStory">
-        <p className="authStoryKicker">GROCERY BASKET / ACCOUNT</p>
+        <p className="authStoryKicker">GROCERY / ACCOUNT</p>
         <span className="authStoryMark" aria-hidden="true">G</span>
         <h1>Almost ready for your next shop.</h1>
-        <p>Confirm your email address to finish setting up your Grocery Basket account.</p>
+        <p>Confirm your email address to finish setting up your Grocery account.</p>
         <Link to="/shop">Browse the store <span aria-hidden="true">-&gt;</span></Link>
       </aside>
       <form className="emailForm authForm" onSubmit={handleSubmit}>

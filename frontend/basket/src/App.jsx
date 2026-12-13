@@ -21,7 +21,7 @@ function ShopPage() {
       </main>
       <footer className="shopFooter">
         <div className="shopFooterInner">
-          <Link to="/" className="shopFooterBrand"><span className="navBrandMark" aria-hidden="true">G</span><span>Grocery Basket</span></Link>
+          <Link to="/" className="shopFooterBrand"><span className="navBrandMark" aria-hidden="true">G</span><span>Grocery</span></Link>
           <p>Everyday groceries, in one basket.</p>
           <nav aria-label="Footer navigation">
             <Link to="/shop">Shop</Link>

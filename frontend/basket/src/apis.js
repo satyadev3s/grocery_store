@@ -29,4 +29,13 @@ export const API_URLS = {
   verifyRazorpayPayment: `${API_BASE_URL}/payments/razorpay/verify`,
 };
 
+export const resolveImageUrl = (product) => {
+  if (!product) return null;
+  if (product.imageUrl) return product.imageUrl;
+  if (!product.image) return null;
+  if (/^https?:\/\//i.test(product.image)) return product.image;
+  const cleanPath = String(product.image).replace(/\\/g, "/").replace(/^\/+/, "");
+  return `${API_BASE_URL}/${cleanPath}`;
+};
+
 export default API_URLS;

@@ -215,7 +215,7 @@ function AdminPage() {
   if (!adminToken) {
     return (
       <section className="adminLogin">
-        <p className="eyebrow">GROCERY BASKET · ADMIN</p>
+        <p className="eyebrow">GROCERY · ADMIN</p>
         <h2>Product manager</h2>
         <p>Sign in with your admin account to manage the catalog.</p>
         <form className="adminForm" onSubmit={handleLogin}>
@@ -250,7 +250,7 @@ function AdminPage() {
     <section className="adminPage">
       <div className="sectionHeading">
         <div>
-          <p className="eyebrow">GROCERY BASKET · ADMIN</p>
+          <p className="eyebrow">GROCERY · ADMIN</p>
           <h2>Product manager</h2>
         </div>
         <button

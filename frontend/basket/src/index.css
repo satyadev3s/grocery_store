@@ -1,9 +1,32 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 :root {
-  font-family: "DM Sans", Arial, sans-serif;
-  color: #26332b;
-  background: #f7f6f0;
+  --gb-forest: #143728;
+  --gb-forest-deep: #0e281d;
+  --gb-leaf: #266041;
+  --gb-leaf-soft: #e7f0e9;
+  --gb-sage: #dce6d5;
+  --gb-cream: #f6f4ec;
+  --gb-surface: #ffffff;
+  --gb-surface-alt: #fbfaf5;
+  --gb-border: #e2e3d7;
+  --gb-border-strong: #cdd2c2;
+  --gb-ink: #1c2b21;
+  --gb-muted: #5d6c61;
+  --gb-amber: #f3c46b;
+  --gb-orange: #df6d33;
+  --gb-orange-dark: #c55820;
+  --gb-danger: #b5382a;
+  --gb-radius-sm: 10px;
+  --gb-radius-md: 16px;
+  --gb-radius-lg: 24px;
+  --gb-shadow-sm: 0 4px 14px rgba(20, 55, 40, 0.05);
+  --gb-shadow-md: 0 14px 34px rgba(20, 55, 40, 0.08);
+  --gb-shadow-lg: 0 24px 54px rgba(14, 40, 29, 0.14);
+
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--gb-ink);
+  background: var(--gb-cream);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -12,24 +35,46 @@
   font-weight: 400;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  color: var(--gb-ink);
+  background: var(--gb-cream);
 }
 
-button, input { font: inherit; }
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
 
 button:focus-visible,
-a:focus-visible {
-  outline: 2px solid #d96e35;
-  outline-offset: 3px;
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gb-orange);
+  outline-offset: 2px;
 }
 
-a:hover { color: #d96e35; }
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Fraunces", Georgia, serif;
+  letter-spacing: -0.02em;
+}
 
-h1, h2, h3 { font-family: "Manrope", "DM Sans", Arial, sans-serif; }
-
-img { display: block; }
+img {
+  display: block;
+}
