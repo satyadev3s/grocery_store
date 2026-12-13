@@ -1,0 +1,12 @@
+
+const emailController = require("../controllers/emailcontroller")
+const express = require("express")
+
+const router = express.Router()
+
+router.post("/sendotp", emailController.sendotp)
+router.post("/verifyotp", emailController.verifyotp)
+router.post("/login", emailController.login)
+router.post("/contact", emailController.contact)
+
+module.exports = router
