@@ -33,7 +33,7 @@ export const resolveImageUrl = (product) => {
   if (!product) return null;
   if (product.imageUrl) return product.imageUrl;
   if (!product.image) return null;
-  if (/^https?:\/\//i.test(product.image)) return product.image;
+  if (/^(https?:\/\/|data:image\/)/i.test(product.image)) return product.image;
   const cleanPath = String(product.image).replace(/\\/g, "/").replace(/^\/+/, "");
   return `${API_BASE_URL}/${cleanPath}`;
 };

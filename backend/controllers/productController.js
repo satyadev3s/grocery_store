@@ -12,7 +12,7 @@ const withImageUrl = (item, req) => {
 exports.createProduct=async(req,res)=>{
     try{
         const {name,price,desc,category,units}=req.body
-        const image=req.file? `uploads/${req.file.filename}`:null
+        const image=req.file? upload.fileToDataUrl(req.file):null
         const products= await product.create({name,price,desc,category,units,image})
         return res.status(200).json({message:"Product created successfully",products:withImageUrl(products, req)})
     }catch(err){
@@ -45,7 +45,7 @@ exports.updateProduct=async(req,res)=>{
         existingProduct.category=category
         existingProduct.units=units
         if(req.file){
-            existingProduct.image=`uploads/${req.file.filename}`
+            existingProduct.image=upload.fileToDataUrl(req.file)
         }
 
         await existingProduct.save()

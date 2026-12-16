@@ -2,23 +2,30 @@ const multer = require("multer");
 const fs = require("fs");
 const path = require("path");
 
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        const uploadDir = process.env.VERCEL
-            ? path.join("/tmp", "uploads")
-            : path.join(__dirname, "..", "uploads");
-        fs.mkdirSync(uploadDir, { recursive: true });
-        cb(null, uploadDir);
-    },
-    filename: (req, file, cb) => {
-        cb(null, Date.now() + "-" + file.originalname);
+// Use memory storage so uploads work on read-only/ephemeral serverless environments like Vercel.
+const storage = multer.memoryStorage();
+
+const upload = multer({
+    storage,
+    limits: { fileSize: 4 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        if (file.mimetype && file.mimetype.startsWith("image/")) {
+            cb(null, true);
+        } else {
+            cb(new Error("Only image files are allowed"));
+        }
     }
 });
 
-const upload = multer({ storage });
+upload.fileToDataUrl = (file) => {
+    if (!file || !file.buffer) return null;
+    const mimeType = file.mimetype || "image/png";
+    return `data:${mimeType};base64,${file.buffer.toString("base64")}`;
+};
 
 upload.getImageUrl = (req, imagePath) => {
     if (!imagePath) return null;
+    if (/^(https?:\/\/|data:image\/)/i.test(imagePath)) return imagePath;
     const normalizedPath = imagePath.replace(/\\/g, "/").replace(/^\/+/, "");
     const segments = normalizedPath.split("/");
     const allowedFolders = ["uploads", "itemsproducts"];
